@@ -31,6 +31,21 @@
     --font-size-email: 12px;
 
     --direction-ltr: ltr;
+
+    --color-bg: #f5f6fb;
+    --color-primary: #4f46e5;
+    --color-on-primary: #fff;
+    --color-text: #1f2937;
+    --color-loading-bg: #e0f2fe;
+    --color-loading-text: #075985;
+    --color-error-bg: #fee2e2;
+    --color-error-text: #991b1b;
+    --color-border: #d1d5db;
+
+    --radius-pill: 999px;
+    --radius-box: 12px;
+    --space-page: 20px;
+    --space-gap: 16px;
 }
 
 *,
@@ -46,7 +61,10 @@ html {
 body {
     min-height: 100vh;
     margin: 0;
+    padding: 24px 100px;
     font-family: "MyVazirmatn", sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
 }
 
 button,
@@ -55,18 +73,121 @@ textarea,
 select {
     font-family: inherit;
 }
+/*=============================================== هدر */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-page);
+}
+
+.page-header__title {
+    margin: 0 0 4px;
+    font-size: 24px;
+    font-weight: var(--font-weight-bold);
+}
+
+.page-header__subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.page-header__new-user {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border: none;
+    border-radius: var(--radius-box);
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/*=========================================== بخش کنترل ها */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-gap);
+    padding: 0 var(--space-page) var(--space-gap);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-btn {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    padding: 8px 18px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background-color: var(--color-badge-bg);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    font-weight: var(--font-weight-bold);
+}
+
+.controls__summary {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+/*=========================================== بخش وضعیت ها */
+.status {
+    margin: 0 var(--space-page) var(--space-gap);
+    border-radius: var(--radius-box);
+    padding: 12px 16px;
+    font-size: 14px;
+}
+
+.status:empty {
+    display: none;
+}
+
+.status--loading {
+    background-color: var(--color-loading-bg);
+    color: var(--color-loading-text);
+}
+
+.status--error {
+    background-color: var(--color-error-bg);
+    color: var(--color-error-text);
+}
+
+/*=========================================== بخش main */
+.users-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-gap);
+    padding: 0 var(--space-page) var(--space-page);
+}
 
 /*============================================ بخش کارت های صفحه */
 .card {
     background-color: var(--color-surface);
     border-radius: var(--radius-card);
     padding: var(--space-card);
+    text-align: center;
+    min-width: 0;
 }
 
 .card__avatar {
     width: var(--size-avatar);
     height: var(--size-avatar);
     border-radius: var(--radius-round);
+    display: block;
+    margin: 0 auto;
+    object-fit: cover;
 }
 
 .card__name {
@@ -94,4 +215,87 @@ select {
     color: var(--color-text-email);
     direction: var(--direction-ltr);
     margin: var(--space-email);
+    overflow-wrap: anywhere;
+}
+
+/*================================================== حالت خالی */
+/* .empty {
+    grid-column: 1 / -1;
+    background-color: var(--color-surface);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-card);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--color-text-muted);
+} */
+
+/*===================================================== Skeleton Card */
+
+.card {
+    min-height: 250px;
+    padding: 28px 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius-card);
+    background-color: #fff;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card__avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background-color: #e9edf7;
+    margin-bottom: 12px;
+    font-size: 0;
+    color: transparent;
+    overflow: hidden;
+}
+
+.card__name:empty {
+    width: 80%;
+    height: 14px;
+    background-color: #edf0f6;
+    border-radius: var(--radius-pill);
+    margin: 0 0 12px;
+}
+
+.card__country:empty {
+    width: 50%;
+    height: 14px;
+    background-color: #edf0f6;
+    border-radius: var(--radius-pill);
+    margin: 0;
+}
+
+.card__badge:empty,
+.card__email:empty {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .users-list {
+        grid-template-columns: 1fr;
+        min-width: 0;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .page-header__new-user {
+        width: 100%;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .controls__summary {
+        text-align: right;
+    }
 }

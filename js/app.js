@@ -1,6 +1,7 @@
 console.log("تست برای برنامه کارت های رندوم")
 console.log("فایل جاوااسکریپت با موفقیت به HTML وصل شد.")
 
+//============================================================= دریافت و پردازش داده ها
 const loadBtn = document.querySelector("#load-btn");
 const statusEl = document.querySelector("#status");
 const summaryEl = document.querySelector("#summary");
@@ -62,9 +63,6 @@ function renderUser(user) {
     country.className = "card__country";
     country.textContent = user.country;
 
-    // const age = document.createElement("p");
-    // age.className = "card__age";
-
     const badge = document.createElement("span");
     badge.className = "card__badge";
     badge.textContent = user.age + " ساله";
@@ -80,8 +78,57 @@ function renderUser(user) {
 
 function showUsers(list) {
     usersEl.textContent = "";
+    summaryEl.textContent = list.length.toLocaleString("fa-IR") + " " + "کاربر نمایش داده شده";
+    if (list.length === 0) {
+        statusEl.textContent = "کاربری پیدا نشد";
+        return;
+    }
+    statusEl.textContent = "";
     for (const user of list) {
         const card = renderUser(user);
         usersEl.append(card);
     }
 }
+
+//=========================================================================== فیلترها
+const filterAllBtn = document.querySelector("#filter-all");
+const filterFemaleBtn = document.querySelector("#filter-female");
+const filterMaleBtn = document.querySelector("#filter-male");
+const filterBtns = document.querySelectorAll(".filter-btn");
+
+filterAllBtn.addEventListener("click", () => {
+    for (const btn of filterBtns) {
+        btn.classList.remove("active");
+    }
+    filterAllBtn.classList.add("active");
+    showUsers(allUsers);
+});
+
+filterFemaleBtn.addEventListener("click", () => {
+    for (const btn of filterBtns) {
+        btn.classList.remove("active");
+    }
+    filterFemaleBtn.classList.add("active");
+    const filteredUsers = [];
+    for (const user of allUsers) {
+        if (user.gender === "female") {
+            filteredUsers.push(user);
+        }
+    }
+    showUsers(filteredUsers);
+});
+
+filterMaleBtn.addEventListener("click", () => {
+    for (const btn of filterBtns) {
+        btn.classList.remove("active");
+    }
+    filterMaleBtn.classList.add("active");
+    const filteredUsers = [];
+    for (const user of allUsers) {
+        if (user.gender === "male") {
+            filteredUsers.push(user);
+        }
+    }
+    showUsers(filteredUsers);
+});
+
