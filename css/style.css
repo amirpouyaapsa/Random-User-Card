@@ -1,0 +1,33 @@
+
+@font-face {
+    font-family: "MyVazirmatn";
+    src: url("../font/Vazirmatn[wght].woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --color-text-primary: #fff;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: "MyVazirmatn", sans-serif;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: "MyVazirmatn", sans-serif;
+}
