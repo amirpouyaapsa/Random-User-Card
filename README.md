@@ -1,4 +1,4 @@
-# Random User Cards
+# Random User Cards | [README_FA](README_FA.md)
 
 A simple and responsive web application that fetches random user data from the [Random User API](https://randomuser.me/) and displays it in user cards.
 
