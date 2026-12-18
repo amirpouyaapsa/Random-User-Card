@@ -28,11 +28,7 @@
     --radius-pill: 999px;
     --radius-box: 12px;
 
-    --space-card: 20px;
-    --space-name: 12px 0;
-    --space-none: 0;
     --space-badge: 4px 10px;
-    --space-email: 12px 0 0;
     --space-page: 20px;
     --space-gap: 16px;
 
@@ -137,7 +133,6 @@ select {
 .filter-btn.active {
     background-color: var(--color-badge-bg);
     color: var(--color-primary);
-    border-color: var(--color-primary);
     font-weight: var(--font-weight-bold);
 }
 
@@ -187,28 +182,35 @@ select {
 
 /*============================================ بخش کارت های صفحه */
 .card {
-    background-color: var(--color-surface);
-    border-radius: var(--radius-card);
-    /* padding: var(--space-card); */
-    text-align: center;
-    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 12px;
+    min-width: 0;
+    min-height: 250px;
+    padding: 28px 20px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-card);
+    text-align: center;
 }
 
 .card__avatar {
     width: var(--size-avatar);
     height: var(--size-avatar);
-    border-radius: var(--radius-round);
+    border-radius: 50%;
     border: 3px solid var(--color-border);
-    display: block;
-    margin: 0 auto;
     object-fit: cover;
+    background-color: #e9edf7;
+    margin-bottom: 12px;
+    font-size: 0;
+    color: transparent;
+    overflow: hidden;
 }
 
 .card__name {
     font-size: var(--font-size-name);
     font-weight: var(--font-weight-bold);
-    /* margin: var(--space-name); */
 }
 
 .card__country {
@@ -231,33 +233,10 @@ select {
     font-size: var(--font-size-email);
     color: var(--color-text-email);
     direction: var(--direction-ltr);
-    /* margin: var(--space-email); */
     overflow-wrap: anywhere;
 }
 
 /*===================================================== Skeleton Card */
-.card {
-    min-height: 250px;
-    padding: 28px 20px;
-    border: 1px solid #e5e7eb;
-    border-radius: var(--radius-card);
-    background-color: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.card__avatar {
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    background-color: #e9edf7;
-    margin-bottom: 12px;
-    font-size: 0;
-    color: transparent;
-    overflow: hidden;
-}
-
 .card__name:empty {
     width: 80%;
     height: 14px;
@@ -287,6 +266,8 @@ select {
 
     .page-header{
         gap: 16px;
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .page-header__text{
@@ -295,12 +276,6 @@ select {
 
     .users-list {
         grid-template-columns: 1fr;
-        min-width: 0;
-    }
-
-    .page-header {
-        flex-direction: column;
-        align-items: stretch;
     }
 
     .page-header__new-user {
