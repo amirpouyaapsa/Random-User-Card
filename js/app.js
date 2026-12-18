@@ -14,6 +14,8 @@ let allUsers = [];
 async function loadUsers() {
     try {
         statusEl.textContent = "در حال بارگذاری...";
+        statusEl.className = "status status--loading";
+        showSkeletons();
         const response = await fetch(API_URL);
         if (!response.ok) {
             throw new Error("خطا در دریافت کاربران");
@@ -28,7 +30,8 @@ async function loadUsers() {
         console.log(allUsers)
     }
     catch (error) {
-        statusEl.textContent = "";
+        statusEl.textContent = "اتصال برقرار نشد. اینترنت را بررسی کنید و دوباره امتحان کنید.";
+        statusEl.className = "status status--error";
         console.log(error);
     }
 }
@@ -81,6 +84,7 @@ function showUsers(list) {
     summaryEl.textContent = list.length.toLocaleString("fa-IR") + " " + "کاربر نمایش داده شده";
     if (list.length === 0) {
         statusEl.textContent = "کاربری پیدا نشد";
+        statusEl.className = "status status--empty";
         return;
     }
     statusEl.textContent = "";
@@ -89,6 +93,27 @@ function showUsers(list) {
         usersEl.append(card);
     }
 }
+
+function showSkeletons() {
+    usersEl.textContent = "";
+    for (let i = 0; i < 8; i++) {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const avatar = document.createElement("div");
+        avatar.className = "card__avatar";
+
+        const name = document.createElement("h2");
+        name.className = "card__name";
+
+        const country = document.createElement("p");
+        country.className = "card__country";
+
+        card.append(avatar, name, country);
+        usersEl.append(card);
+    }
+}
+showSkeletons();
 
 //=========================================================================== فیلترها
 const filterAllBtn = document.querySelector("#filter-all");
