@@ -3,12 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>انتخاب کارت رندوم</title>
+    <title>کارت کاربرهای تصادفی</title>
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/app.js" defer></script>
 </head>
 <body>
-    
+    <header class="page-header">
+        <div class="page-header__text">
+            <h1 class="page-header__title">کارت کاربرهای تصادفی</h1>
+            <p class="page-header__subtitle">کاربرها را از اینترنت بگیرید و با فیلتر جنسیت ببینید.</p>
+        </div>
+        <button type="button" class="page-header__new-user" id="load-btn">کاربرهای جدید</button>
+    </header>
+
+    <section class="controls">
+        <div class="filters">
+            <button type="button" class="filter-btn active" id="filter-all">همه</button>
+            <button type="button" class="filter-btn" id="filter-female">زن</button>
+            <button type="button" class="filter-btn" id="filter-male">مرد</button>
+        </div>
+        <p class="controls__summary" id="summary"></p>
+    </section>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <main class="users-list" id="users">
+        <article class="card">
+            <img class="card__avatar" src="" alt="عکس پروفایل">
+            <h2 class="card__name"></h2>
+            <p class="card__country"></p>
+            <span class="card__badge"></span>
+            <p class="card__email" dir="ltr"></p>
+        </article>
+    </main>
+
 </body>
 </html>

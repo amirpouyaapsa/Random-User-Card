@@ -1,4 +1,3 @@
-
 @font-face {
     font-family: "MyVazirmatn";
     src: url("../font/Vazirmatn[wght].woff2") format("woff2");
@@ -8,17 +7,45 @@
 }
 
 :root {
-    --color-text-primary: #fff;
+    --color-surface: #fff;
+    --color-text-muted: #777;
+    --color-badge-bg: #ede9fe;
+    --color-text-email: #666;
+    --color-bg: #f5f6fb;
+    --color-primary: #4f46e5;
+    --color-on-primary: #fff;
+    --color-text: #1f2937;
+    --color-border: #d1d5db;
+
+    --color-loading-bg: #ede9fe;
+    --color-loading-text: #4f46e5;
+    --color-error-bg: #fee2e2;
+    --color-error-text: #991b1b;
+
+    --radius-card: 16px;
+    --radius-round: 50%;
+    --radius-badge: 20px;
+    --radius-pill: 999px;
+    --radius-box: 12px;
+
+    --space-badge: 4px 10px;
+    --space-page: 20px;
+    --space-gap: 16px;
+
+    --size-avatar: 100px;
+
+    --font-size-name: 18px;
+    --font-size-country: 14px;
+    --font-size-badge: 12px;
+    --font-size-email: 12px;
+    --font-weight-bold: 700;
+
+    --direction-ltr: ltr;
 }
 
-button,
-input,
-textarea,
-select {
-    font-family: "MyVazirmatn", sans-serif;
-}
-
-*{
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -29,5 +56,241 @@ html {
 body {
     min-height: 100vh;
     margin: 0;
+    padding: 24px 100px;
     font-family: "MyVazirmatn", sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+/*=============================================== هدر */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-page);
+}
+
+.page-header__title {
+    margin: 0 0 16px;
+    font-size: 24px;
+    font-weight: var(--font-weight-bold);
+}
+
+.page-header__subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.page-header__new-user {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border: none;
+    border-radius: var(--radius-box);
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35); 
+}
+
+/*=========================================== بخش کنترل ها */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-gap);
+    padding: 0 var(--space-page) var(--space-gap);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 4px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-box);
+}
+
+.filter-btn {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border-radius: var(--radius-box);
+    border: none;
+    padding: 8px 18px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background-color: var(--color-badge-bg);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-bold);
+}
+
+.controls__summary {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+/*=========================================== بخش وضعیت ها */
+.status {
+    margin: 0 var(--space-page) var(--space-gap);
+    border-radius: var(--radius-box);
+    padding: 16px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.status:empty {
+    display: none;
+}
+
+.status--loading {
+    background-color: var(--color-loading-bg);
+    color: var(--color-loading-text);
+}
+
+.status--error {
+    background-color: var(--color-error-bg);
+    color: var(--color-error-text);
+}
+
+.status--empty {
+    background-color: var(--color-surface);
+    border: 1px dashed var(--color-border);
+    padding: 60px 20px;
+    color: var(--color-text-muted);
+}
+
+/*=========================================== بخش main */
+.users-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-gap);
+    padding: 0 var(--space-page) var(--space-page);
+}
+
+/*============================================ بخش کارت های صفحه */
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 250px;
+    padding: 28px 20px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-card);
+    text-align: center;
+}
+
+.card__avatar {
+    width: var(--size-avatar);
+    height: var(--size-avatar);
+    border-radius: 50%;
+    border: 3px solid var(--color-border);
+    object-fit: cover;
+    background-color: #e9edf7;
+    margin-bottom: 12px;
+    font-size: 0;
+    color: transparent;
+    overflow: hidden;
+}
+
+.card__name {
+    font-size: var(--font-size-name);
+    font-weight: var(--font-weight-bold);
+}
+
+.card__country {
+    font-size: var(--font-size-country);
+    color: var(--color-text-muted);
+    margin-top: 8px;
+}
+
+.card__badge {
+    display: inline-block;
+    color: var(--color-primary);
+    background-color: var(--color-badge-bg);
+    padding: var(--space-badge);
+    border-radius: var(--radius-badge);
+    font-size: var(--font-size-badge);
+    font-weight: var(--font-weight-bold);
+}
+
+.card__email {
+    font-size: var(--font-size-email);
+    color: var(--color-text-email);
+    direction: var(--direction-ltr);
+    overflow-wrap: anywhere;
+}
+
+/*===================================================== Skeleton Card */
+.card__name:empty {
+    width: 80%;
+    height: 14px;
+    background-color: #edf0f6;
+    border-radius: var(--radius-pill);
+    margin: 0 0 12px;
+}
+
+.card__country:empty {
+    width: 50%;
+    height: 14px;
+    background-color: #edf0f6;
+    border-radius: var(--radius-pill);
+    margin: 0;
+}
+
+.card__badge:empty,
+.card__email:empty {
+    display: none;
+}
+
+/* ================================================================ */
+@media (max-width: 600px) {
+    body {
+        padding: 8px 32px;
+    }
+
+    .page-header{
+        gap: 16px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .page-header__text{
+        text-align: center;
+    }
+
+    .users-list {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header__new-user {
+        width: 100%;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .status--error {
+        line-height: 20px;
+    }
+
+    .controls__summary {
+        text-align: center;
+    }
 }
